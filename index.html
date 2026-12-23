@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rabauke auf Eis</title>
-<meta name="claude:search" content="A winter pixel-art jump and run in German. The player skates a small orange creature in a blue bobble hat through nineteen icy levels, shoots snowballs from its arm cannon, collects snowflakes, buys upgrades in a workshop and fights a yeti, a frost dragon and an ice king. Side-scrolling platformer with keyboard and touch controls, similar in spirit to classic 16-bit platform games.">
+<meta name="claude:search" content="A winter pixel-art jump and run in German. The player skates a small orange creature in a blue bobble hat through twenty-five icy levels, shoots snowballs from its arm cannon, collects snowflakes, buys upgrades in a workshop and fights a yeti, a frost dragon and an ice king. Side-scrolling platformer with keyboard and touch controls, similar in spirit to classic 16-bit platform games.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-title" content="Rabauke">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -220,10 +220,18 @@ const TH={
  gold:{sky:['#2c1a0c','#4a2c10','#6e4416','#96631f','#c08a34'],far:'#6a4218',mid:'#4d2f12',tree:'#33200e',ice:'#ffdf8a',deep:'#c98a2c',water:'#3a1f0c',cave:1,deco:'gem'},
  space:{sky:['#060818','#0c1130','#171a4c','#2a2468','#4a3488'],far:'#2c2a6a',mid:'#221f56',tree:'#3b3580',ice:'#b9a8f5',deep:'#5d4cb8',water:'#05060f',aurora:1,moon:1,deco:'cloud',grav:.66},
  throne:{sky:['#1a1240','#2c1c62','#49308a','#7550ae','#b98ad0'],far:'#3c2876',mid:'#2e1e60',tree:'#1d1344',ice:'#b3c4f2',deep:'#5f63b8',water:'#150e36',aurora:1,deco:'col'}};
-for(const k in TH)TH[k].id=k;
+// Kapitel 4: like = von welcher Welt die Bewegung im Hintergrund kommt, comet = Eiskometen fallen
+Object.assign(TH,{
+ blood:{sky:['#23060f','#4a0c1c','#7d1a28','#b23a33','#e07a4a'],far:'#5a1525',mid:'#3f0f1e',tree:'#210811',ice:'#e8b9c4',deep:'#a8506a',water:'#2a0712',moon:1,deco:'bare',like:'horst'},
+ comet:{sky:['#07122e','#0e2450','#1a4377','#2f7a9c','#79c9c0'],far:'#1a3d6b',mid:'#122c52',tree:'#0a1c38',ice:'#8df0dc',deep:'#2b9aa0',water:'#06182c',aurora:1,deco:'gem',like:'night',comet:2.6},
+ toxic:{sky:['#0c2a1c','#14452b','#23683a','#4d9348','#b5cf5c'],far:'#1e5636',mid:'#153f29',tree:'#0a2418',ice:'#c3f2a0',deep:'#4f9e58',water:'#7fd42f',glow:'#e8ff8a',deco:'fab',like:'factory'},
+ abyss:{sky:['#05060c','#0c0f1e','#161a33','#232a4e','#38427a'],far:'#141933',mid:'#0e1226',tree:'#070916',ice:'#7f8fe0',deep:'#3a4596',water:'#02030a',cave:1,deco:'gem',like:'mine'},
+ inferno:{sky:['#170512','#3a0a1c','#74172a','#c23c2a','#ffb04a'],far:'#451024',mid:'#2e0a1b',tree:'#19060f',ice:'#ffd9b0',deep:'#c06a52',water:'#ff5a1f',glow:'#ffe07a',lava:1,deco:'volc',like:'volcano',comet:3.4},
+ final:{sky:['#0b0618','#1d0d38','#3b1a63','#73308c','#d65f9c'],far:'#2c1450',mid:'#1f0e3b',tree:'#110722',ice:'#d9b8ff',deep:'#7a4cc4',water:'#0a0416',aurora:1,moon:1,deco:'tower',like:'throne'}});
+for(const k in TH)TH[k].id=TH[k].like||k;
 const touch=matchMedia('(pointer:coarse)').matches;
 // [Text bei Touch, Text bei Tastatur]; null = kein Hinweis nötig
-const SAY=[['Mit den Pfeilen links unten läufst du los.',null],['Pfeil nach oben: springen. Länger halten = höher.',null],['Schneeball-Knopf halten. Oder tippe direkt auf einen Gegner!','Ziele mit der Maus und klicke zum Werfen. J geht auch.'],'Rampen geben dir Schwung. Einfach drüberbrettern!','Achtung, Eiszapfen! Nicht drunter stehen bleiben.','Eisblöcke kannst du zerschießen.','Gegenwind! Bleib in Bewegung.','Hier oben wohnt er …','Die rote Feder schleudert dich richtig hoch!','Schneeigel sind stachelig: nicht draufspringen, abschießen!','Dünnes Eis bricht weg. Schnell weiter!','Frostgeister schweben und zielen auf dich.','Der Frostdrache! Triff ihn, wenn er in der Luft steht, und spring über ihn, wenn er angreift.','Nussknacker haben ein Schild: Schieß, wenn der Mund offen ist, oder spring drauf!','Förderbänder schieben dich mit oder bremsen dich aus.','Eiskanonen feuern geradeaus. Spring über die Kugeln!','Heiße Düsen! Warte, bis die Flamme ausgeht.','Lavageister springen aus der Glut.','König Frostbart! Wo der Boden rot blinkt, schießt gleich Eis hoch.','Hier oben ist alles leichter: Du springst viel höher!','Die Lawine ist hinter dir her. Fahr, so weit du kannst!'];
+const SAY=[['Mit den Pfeilen links unten läufst du los.',null],['Pfeil nach oben: springen. Länger halten = höher.',null],['Schneeball-Knopf halten. Oder tippe direkt auf einen Gegner!','Ziele mit der Maus und klicke zum Werfen. J geht auch.'],'Rampen geben dir Schwung. Einfach drüberbrettern!','Achtung, Eiszapfen! Nicht drunter stehen bleiben.','Eisblöcke kannst du zerschießen.','Gegenwind! Bleib in Bewegung.','Hier oben wohnt er …','Die rote Feder schleudert dich richtig hoch!','Schneeigel sind stachelig: nicht draufspringen, abschießen!','Dünnes Eis bricht weg. Schnell weiter!','Frostgeister schweben und zielen auf dich.','Der Frostdrache! Triff ihn, wenn er in der Luft steht, und spring über ihn, wenn er angreift.','Nussknacker haben ein Schild: Schieß, wenn der Mund offen ist, oder spring drauf!','Förderbänder schieben dich mit oder bremsen dich aus.','Eiskanonen feuern geradeaus. Spring über die Kugeln!','Heiße Düsen! Warte, bis die Flamme ausgeht.','Lavageister springen aus der Glut.','König Frostbart! Wo der Boden rot blinkt, schießt gleich Eis hoch.','Hier oben ist alles leichter: Du springst viel höher!','Die Lawine ist hinter dir her. Fahr, so weit du kannst!','Jetzt wird es ernst: Hier greifen alle Gegner schneller an!','Eiskometen! Wo der Boden rot blinkt, schlägt gleich einer ein.','Das letzte Duell: alle drei Bosse, einer nach dem anderen!'];
 /* Bausteine: f=Eis, r=Rampe(Länge,Höhe), g=Loch, u=Stufe, c=Flocken, a=Flockenbogen, t=Plattform, v=schwebende Plattform,
    w=dünnes Eis (bricht weg), e=Sprungfeder, o=Schneeigel, i=Frostgeist, d=Frostdrache,
    m=Plattform (fährt hin und her), B=Förderband(Tempo) auf dem letzten Eis, G=Feuerdüse,
@@ -248,13 +256,22 @@ const LV=[
  {n:'Schiffsfriedhof',t:'ships',d:'f12 c n15.6 f10 K.85 c g4 a f8 o.6 c u3 f7 b.5 c g10 w3,0,.5 f10 K.8 c k.1 r7,3 c g5 a f8 i.5 c g8 m3,0 f9 q.4 K.9 c f8 e.75 u5 f8 c N.6 r14,-7 c g6 a f10 K.5 o.8 h.1 c g14 m3,1,.25 w3,1,.7 f9 s.4 b.8 c k.1 u2 f8 K.8 c u2 f7 i.5 c r12,-6 c g5 a f9 q.5 p.8 c x.95 f10 K.8 c g8 m3,0 f8 N.6 c r6,3 c g5 a f9 o.4 K.85 c f22'},
  {n:'Vulkangletscher',t:'volcano',d:'f12 c f10 n16.1 G.6 c g5 n17.05 a F f9 q.7 c u2 f9 G.3 G.7 c g6 a F f9 s.6 c k.1 r8,4 c g5 a F f10 G.5 o.8 c g10 t3,1,.5 f9 b.4 q.8 c f8 e.75 u5 f8 c G.6 r14,-7 c g6 a F f9 N.6 h.1 c g14 m3,1,.25 w3,1,.7 f10 G.35 G.7 c k.1 u2 f8 i.6 c g5 a F f9 K.8 c r6,3 c g6 a F f10 G.4 o.8 c x.95 f8 q.5 c r10,-5 c g6 a F f9 s.4 G.75 c g10 w3,1,.5 f9 b.4 N.8 c f22'},
  {n:'Spiegelpalast',t:'palace',d:'f12 c f9 N.6 c u3 f8 K.7 c u3 f8 i.5 c g8 m3,0 S.5,74 f12 B-60 q.4 N.85 c k.1 r14,-7 c g6 a f9 o.4 s.8 c f8 e.75 u5 f8 G.6 c g14 m3,1,.25 v3,1,.7 f10 K.8 b.4 c h.1 u2 f8 N.6 c r12,-6 c g6 a f12 B70 z.5 z.8 c k.1 g5 a f9 i.3 i.8 c x.95 f8 q.6 c g10 w3,1,.5 f9 G.3 N.7 c f8 e.75 u5 f8 c K.7 g14 w3,1,.25 m3,1,.7 f9 o.4 b.7 c r16,-8 c g6 a f10 N.4 K.85 c h.1 g8 m3,0 f9 s.3 i.7 q.9 c f22'},
- {n:'Frostbarts Thron',t:'throne',d:'f12 c r8,4 c g5 a f9 N.6 b.8 c g8 m3,0 f9 K.8 c k.1 f8 e.75 u5 f7 i.5 c g14 w3,1,.25 m3,1,.7 f8 G.4 q.8 c r8,-4 c g6 a f8 n18.2 c k.4 h.6 h.8 f5 f36 M.72',boss:1,bn:'König Frostbart',won:'König Frostbart ist besiegt!',txt:'Die Krone gehört jetzt dem Rabauken, und mit ihr der ganze Winter! Hol dir noch die restlichen Sterne.'},
+ {n:'Frostbarts Thron',t:'throne',d:'f12 c r8,4 c g5 a f9 N.6 b.8 c g8 m3,0 f9 K.8 c k.1 f8 e.75 u5 f7 i.5 c g14 w3,1,.25 m3,1,.7 f8 G.4 q.8 c r8,-4 c g6 a f8 n18.2 c k.4 h.6 h.8 f5 f36 M.72',boss:1,bn:'König Frostbart',won:'König Frostbart ist besiegt!',txt:'Die Krone gehört jetzt dem Rabauken, und mit ihr der ganze Winter! Aber im Norden geht ein roter Mond auf: Kapitel 4 ist offen, und das ist richtig schwer.'},
  // Geheimlevel: tip = wo der goldene Schluessel liegt
  {n:'Zuckerland',t:'candy',sec:1,tip:'Tipp: Schau in der Eishöhle gleich am Anfang mal nach links oben.',d:'f12 c f8 p.7 c g4 a f8 e.75 u5 f8 c r12,-5 c g6 a f8 c s.7 g10 v3,1,.5 f8 c e.75 u5 f7 c q.6 r14,-5 c g6 a f9 c h.4 p.8 k.2 g14 t3,1,.25 v3,1,.7 f8 c x.4 x.5 r8,4 c g5 a f8 c b.6 r12,-6 c g6 a f8 e.75 c u5 f8 c o.6 g10 m3,1,.5 f8 c p.4 p.8 r7,3 c g5 a f8 c u2 f7 c s.6 r14,-7 c g6 a f9 c x.95 f22'},
  {n:'Goldgrotte',t:'gold',sec:1,tip:'Tipp: Im Geisterwald wirft dich die erste Feder hoch. Lenk nach links!',d:'f12 c f9 c o.7 u2 f8 c x.4 x.5 x.6 g10 t3,1,.5 f9 c i.6 j.3 k.2 r10,-4 c g5 a f8 c e.75 u5 f8 c q.6 g14 m3,1,.25 v3,1,.7 f9 c j.4 j.7 b.8 h.1 r12,-5 c g6 a f10 c B70 N.8 u2 f8 c x.5 x.6 o.8 g10 w3,1,.5 f9 c k.2 K.8 r8,4 c g5 a f8 c e.75 u5 f8 c i.5 r16,-8 c g6 a f9 c z.5 q.8 g10 v3,1,.5 f9 c x.4 x.5 x.6 x.7 c f22'},
  {n:'Sternenbahn',t:'space',sec:1,tip:'Tipp: Im Spiegelpalast fährt eine Plattform. Spring von der ersten ganz hoch!',d:'f12 n19.5 c f8 c g8 a f8 c b.6 g14 t3,2,.25 v3,3,.7 f8 c u4 f8 c i.6 g10 m3,2,.5 f8 c k.2 e.75 u6 f8 c r14,-7 c g9 a f9 c K.8 g14 w3,2,.25 w3,3,.7 f8 c h.4 u4 f8 c N.6 g10 v3,2,.5 f8 c b.4 i.8 r16,-8 c g9 a f9 c k.1 o.7 g14 m3,2,.25 m3,3,.7 f8 c e.75 u6 f8 c q.6 r16,-8 c g9 a f9 c s.8 c f22'},
- {n:'Endlos',t:'lake',endless:1,d:'f14 c n20.5 f8 c'}];
+ {n:'Endlos',t:'lake',endless:1,d:'f14 c n20.5 f8 c'},
+ // Kapitel 4, stehen hinter Endlos, damit alte Spielstaende gueltig bleiben. hard = Gegner greifen schneller an, next = weitere Bosse
+ {n:'Blutmond',t:'blood',hard:1,d:'f12 c n21.6 f10 N.6 o.85 c g5 a f9 i.4 s.8 c u3 f8 K.8 c g10 w3,1,.5 f9 z.4 N.8 c g6 a f9 b.3 b.7 q.8 c k.1 f8 e.75 u5 f8 i.5 o.8 c r14,-7 c g6 a f10 s.4 N.85 c g14 w3,1,.25 w3,1,.7 f9 K.8 b.4 c u3 f8 z.4 i.8 c h.1 g6 a f9 p.4 p.8 N.6 c k.1 g8 m3,0 f10 o.3 o.6 K.9 c r8,4 c g6 a f9 i.3 i.8 c g10 w3,1,.5 f8 q.5 q.8 c x.95 f8 N.6 c r12,-6 c g6 a f10 s.3 K.8 b.5 c g14 w3,1,.25 v3,1,.7 f9 N.4 o.8 c f22'},
+ {n:'Kometenfeld',t:'comet',hard:1,d:'f14 c n22.6 f12 c o.7 g5 a f10 q.5 q.8 c u2 f9 i.6 c g10 v3,1,.5 f10 N.7 z.4 c r8,4 c g6 a f10 b.3 s.7 c k.1 g14 v3,1,.25 w3,1,.7 f10 K.8 c u3 f9 o.5 b.8 c f8 e.75 u5 f9 c p.5 r16,-8 c g6 a f11 N.5 i.8 c h.1 g14 m3,1,.25 v3,1,.7 f10 q.4 K.85 c k.1 r8,4 c g6 a f10 o.3 o.7 b.5 c g10 w3,1,.5 f10 s.4 N.8 c u3 f9 z.6 c g6 a f10 i.4 q.8 c x.95 f9 p.6 c r14,-7 c g6 a f11 K.7 b.4 c f22'},
+ {n:'Giftfabrik',t:'toxic',hard:1,d:'f12 c f12 B70 N.8 c g6 a f12 B-65 G.4 q.8 c u3 f10 K.8 c g8 m3,0 f12 B75 z.5 o.8 c f8 e.75 u5 f10 G.4 G.8 c k.1 r14,-7 c g6 a f12 B-70 N.5 s.85 c g14 m3,1,.25 w3,1,.7 f10 G.3 K.85 c u3 f12 B70 x.5 x.6 b.8 c g6 a f10 i.4 N.8 c h.1 g10 w3,1,.5 f12 B-70 z.35 q.7 c k.1 f8 e.75 u5 f9 K.7 c g8 m3,0 f12 B80 G.4 o.75 c r12,-6 c g6 a f12 B-65 N.4 N.8 c g14 w3,1,.25 m3,1,.7 f10 G.3 G.6 i.85 c u3 f9 K.7 b.4 c g6 a f12 B70 z.4 s.8 c f22'},
+ {n:'Abgrund',t:'abyss',hard:1,d:'f12 c g10 w3,1,.5 f7 j.5 i.8 c g14 w3,1,.25 w3,1,.7 f7 N.6 c u3 f7 o.5 c g10 m3,1,.5 f7 b.4 K.8 c k.1 g14 w3,1,.25 m3,1,.7 f8 j.3 j.6 q.8 c r14,-7 c g6 a f8 z.4 N.8 c g18 w3,1,.18 w3,2,.5 w3,1,.82 f8 i.5 c h.1 f8 e.75 u5 f7 j.5 o.7 c g14 v3,1,.25 w3,1,.7 f8 b.3 b.6 s.8 c k.1 g10 w3,2,.5 f7 K.7 c u3 f7 j.4 N.7 c g18 w3,1,.18 m3,1,.5 w3,1,.82 f8 q.4 i.8 c r16,-8 c g6 a f8 j.3 j.5 j.7 o.8 c k.1 g14 w3,1,.25 w3,1,.7 f8 N.5 b.8 c g10 m3,1,.5 f8 K.7 c f22'},
+ {n:'Höllengletscher',t:'inferno',hard:1,d:'f12 c f10 G.4 N.8 c g6 a F f10 K.8 o.4 c u3 f9 G.3 G.6 c g10 w3,1,.5 F f10 i.4 N.8 c k.1 r8,4 c g6 a F f10 q.4 G.75 c g14 m3,1,.25 w3,1,.7 F f10 K.5 K.85 c f8 e.75 u5 f9 G.4 b.8 c r16,-8 c g6 a F f11 N.4 o.8 c h.1 g14 w3,1,.25 w3,1,.7 F f10 z.3 G.6 i.85 c k.1 u3 f9 K.7 c g6 a F f10 s.3 N.6 b.8 c g8 m3,0 F f10 G.35 G.7 c r12,-6 c g6 a F f10 q.4 K.8 c g10 w3,1,.5 F f10 N.5 i.8 c x.95 f9 G.5 c k.1 g14 w3,1,.25 m3,1,.7 F f10 o.3 G.55 N.85 c f22'},
+ {n:'Das letzte Duell',t:'final',hard:1,boss:1,next:'dM',bn:'Yeti Zottelfrost',won:'Du bist der Eis-Champion!',txt:'Alle drei Bosse hintereinander, das schafft sonst keiner! Der ganze Winter verneigt sich vor dem Rabauken.',d:'f12 c f10 N.5 K.85 c g6 a f9 i.4 o.8 c g14 w3,1,.25 m3,1,.7 f9 G.4 N.8 c u3 f8 n23.2 c k.4 h.6 h.8 f5 f36 y.75'}];
 const NL=19,END=22,SEC={2:19,8:20,17:21},SECL=[19,20,21];
+// Reihenfolge der normalen Level; POS = Platz darin, -1 bei Geheimleveln und Endlos
+const ORDER=LV.map((l,i)=>i).filter(i=>i<NL||i>END),POS=i=>ORDER.indexOf(+i);
 // Bosse wachsen mit der Ausruestung mit, aber langsamer als die Feuerkraft: Upgrades lohnen sich weiterhin
 const gear=()=>1+.38*((1+U('power')*.8)*(1+U('multi'))*.36/(.36-U('rate')*.07)-1)+U('buddy')*.22;
 const BOSS=k=>k==='y'||k==='d'||k==='M';
@@ -266,7 +283,7 @@ function more(L){const n=L.n++,rnd=a=>a[floor(random()*a.length)],h=L.height();L
  const flat=[`g3 a f8${e(7)}`,`g4 a f8${e(6)} c`,`g10 t3,1,.5 f8 c${e(7)}`,`f8 x.5 c${e(8)}`,`g4 a f9 z.6 c`];if(n>5)flat.push(`g10 w3,1,.5 f8 c${e(7)}`,`g8 m3,0 f9${e(5)}${e(8)} c`,`g14 t3,1,.25 v3,1,.7 f9${e(7)} c`,`f12 B60${e(7)} c`);if(n>10)flat.push(`f10 G.5 c${e(8)}`,`f9${e(4)}${e(8)} c`,`f12 B-55${e(7)} c`);
  let d=h<5?rnd(random()<.45?up:flat):h>13?rnd(down):rnd(rnd([up,down,flat,flat]));if(n%9===8)d+=' f6 h.5';L.lay(d)}
 function build(i,d=LV[i].d){
- const L={i,th:TH[LV[i].t],seg:[],pl:[],en:[],co:[],hz:[],cr:[],ck:[],sg:[],he:[],sp:[],big:[],hail:[],shots:[],balls:[],parts:[],total:0};let x=-10*16,h=0,last;
+ const L={i,th:TH[LV[i].t],seg:[],pl:[],en:[],co:[],hz:[],cr:[],ck:[],sg:[],he:[],sp:[],big:[],hail:[],shots:[],balls:[],parts:[],total:0,hard:LV[i].hard,df:LV[i].hard?i-5:undefined,next:[...LV[i].next||''],bn:LV[i].bn};let x=-10*16,h=0,last;
  const add=(w,a,b,gap)=>{last={x0:x,x1:x+w*16,y0:-a*16,y1:-b*16,gap};L.seg.push(last);x+=w*16};
  add(10,3,3);h=0;
  const lay=d=>{for(const t of d.split(' ')){const k=t[0],v=t.slice(1).split(',').map(Number),a=v[0]||0;const at=last&&last.x0+(last.x1-last.x0)*(a%1||.5);
@@ -278,7 +295,7 @@ function build(i,d=LV[i].d){
   else if(k==='e')L.sp.push({x:at,y:gy(at),t:0});
   else if(k==='B')last.belt=a;else if(k==='G')L.hz.push({k:'G',x:at,y:gy(at),ph:hash(at)*3});
   else if(k==='F')L.en.push({k,x:(last.x0+last.x1)/2,y:last.y1+40,hx:0,hy:last.y1+40,hp:4,mhp:4,d:-1,vx:0,vy:0,t:hash(last.x0)*1.5,f:0,s:0});
-  else if('spqbyoidNKM'.includes(k)){const hp={s:3,p:2,q:4,b:2,y:70,o:3,i:3,d:120,N:4,K:5,M:150}[k]*(BOSS(k)?gear():1+min(L.df??i,6)*.3+max(0,(L.df??i)-6)*.1);L.en.push({k,x:at,y:gy(at)-(k==='b'?46:k==='i'?30:k==='d'?80:0),hx:at,hy:gy(at)-46,hp,mhp:hp,d:-1,vx:0,vy:0,t:hash(at)*2+1,f:0,s:0})}
+  else if('spqbyoidNKM'.includes(k)){const hp={s:3,p:2,q:4,b:2,y:70,o:3,i:3,d:120,N:4,K:5,M:150}[k]*(BOSS(k)?gear()*(L.next.length?.65:1):1+min(L.df??i,6)*.3+max(0,(L.df??i)-6)*.1);L.en.push({k,x:at,y:gy(at)-(k==='b'?46:k==='i'?30:k==='d'?80:0),hx:at,hy:gy(at)-46,hp,mhp:hp,d:-1,vx:0,vy:0,t:hash(at)*2+1,f:0,s:0})}
   else if(k==='x')L.cr.push({x:floor(at/16)*16,y:gy(at),hp:2});
   else if(k==='j')L.hz.push({k:'j',x:at,y:gy(at)-92,oy:gy(at)-92,s:0,t:0,vy:0});
   else if(k==='z')L.hz.push({k:'z',x:at,y:gy(at)});
@@ -306,7 +323,7 @@ const UP=[
  {k:'giant',n:'Monster-Schneeball',d:'Wächst beim Rollen, saugt Gegner ein und explodiert! Taste E oder der große Ball-Knopf, noch mal drücken sprengt ihn sofort. Stufe 2: größer, mehr Splitter, schneller bereit.',c:[250,420]},
  {k:'buddy',n:'Pinguin Pico',d:'Wirft Schneebälle und rutscht auf dem Bauch in Gegner rein. Stufe 2: schneller und härter. Stufe 3: Bei deinem Schneesturm surft Pico auf dem Bauch eine Lawine dazu!',c:[150,280,450]}];
 let S={fl:0,up:{},done:{},open:1,mute:false,sec:{},own:{},hat:'blau',scarf:'',tm:{},gh:{},far:0};
-try{const o=JSON.parse(localStorage.getItem('rabauke-eis')||'null');if(o)S={...S,...o};S.open=max(S.open,...Object.keys(S.done).filter(i=>i<NL-1).map(i=>+i+2))}catch(e){}
+try{const o=JSON.parse(localStorage.getItem('rabauke-eis')||'null');if(o)S={...S,...o};S.open=max(S.open,...Object.keys(S.done).map(i=>POS(i)<0?0:POS(i)+2))}catch(e){}
 const save=()=>{try{localStorage.setItem('rabauke-eis',JSON.stringify(S))}catch(e){}};
 const U=k=>S.up[k]||0, maxHp=()=>3+U('heart');
 
@@ -393,7 +410,7 @@ function music(){if(!AC||S.mute||S.quiet||AC.state!=='running')return;const st=m
 /* ---------- Spielfigur ---------- */
 let race=0;const clock=t=>{const d=floor(t*10+1e-6);return floor(d/600)+':'+String(floor(d/10)%60).padStart(2,'0')+','+d%10};
 // Zeitrennen: Goldzeit je Level, Silber und Bronze daraus
-const par=L=>{const g=round({6:42,12:78,18:105}[L.i]||L.goal/140);return[g,round(g*1.25),round(g*1.7)]};
+const par=L=>{const g=round({6:42,12:78,18:105,28:190}[L.i]||L.goal/140);return[g,round(g*1.25),round(g*1.7)]};
 const key={l:0,r:0,j:0,s:0,d:0,g:0,u:0};let mode='title',G,shake=0,cam={x:0,y:0},time=0;
 function hero(x,y){return{x,y,vx:0,vy:0,d:1,on:true,co:0,jb:0,air:0,hp:maxHp(),inv:0,rl:0,rec:0,dash:0,cd:0,ph:0,sq:0,sx:x,sy:y,ck:null,ko:0,got:0,pom:0,pv:0,dead:0,pj:0,pd:0,sh:U('shield')?1:0,st:0,gc:0,um:0,ul:0}}
 function start(i,demo){document.body.classList.remove('film');G={L:build(i),demo,time:0,over:0,race:race&&!demo&&!LV[i].endless,rec:[]};G.gh=G.race?S.gh[i]:null;const y=gnd(G.L,40);G.p=hero(40,y);cam.x=40;cam.y=y;shake=0;themeFor(G.L.th);hud(true)}
@@ -524,7 +541,7 @@ function drawBum(ox,oy,L){for(const b of L.bo||[]){const u=b.t/.5,x=round(b.x-ox
 function dmg(e,d){if(e.dead||G.fi||(BOSS(e.k)&&!e.on)||e.tp>0)return;e.hp-=d;charge(min(d,3)*1.6);e.f=.1;FX.hit();if(BOSS(e.k)){if(random()<.12)FX.grunt();if(!e.ua)e.um=min(100,(e.um||0)+d/e.mhp*60)}if(e.hp<=0)BOSS(e.k)?finisher(e):kill(e)}
 const EW={s:[7,17],p:[7,13],q:[8,14],b:[8,8],y:[20,52],o:[8,10],i:[7,15],d:[17,30],N:[8,22],K:[11,13],F:[7,13],M:[14,54]};
 function stepEnemy(e,L,p,dt){
- e.f=max(0,e.f-dt);const dx=p.x-e.x,ad=abs(dx);if(ad>420&&!BOSS(e.k))return;e.t-=dt;
+ e.f=max(0,e.f-dt);const dx=p.x-e.x,ad=abs(dx);if(ad>420&&!BOSS(e.k))return;e.t-=dt*(L.hard&&!BOSS(e.k)?1.4:1);
  const walk=v=>{const n=e.x+v*dt,g=gnd(L,n+sign(v)*9);if(g==null||abs(g-e.y)>14||L.cr.some(c=>n+8>c.x&&n-8<c.x+16&&abs(c.y-e.y)<18)){e.d*=-1;e.vx=0;return}e.x=n;if(e.vy===0)e.y=gnd(L,n)??e.y};
  if(e.k==='s'){if(ad<220)e.d=sign(dx)||1;if(ad<210&&e.t<0){e.t=2.1;L.shots.push({x:e.x+e.d*8,y:e.y-14,vx:clamp(dx*1.05,-150,150),vy:-170,g:380,r:3});FX.toss();e.s=.25}e.s=max(0,e.s-dt)}
  else if(e.k==='p'){if(e.s<=0&&ad<130&&abs(p.y-e.y)<40&&e.t<0){e.d=sign(dx)||1;e.vx=175;e.s=1.1;e.t=2.4;FX.pen()}if(e.s>0){e.s-=dt;walk(e.d*e.vx);if(random()<.4)part(e.x,e.y,1,SN,20,60,.3)}else walk(e.d*24)}
@@ -547,12 +564,12 @@ function stepEnemy(e,L,p,dt){
   if(p.dash>0){if(!e.dh||G.time-e.dh>.35){e.dh=G.time;dmg(e,3)}}
   else if(p.vy>30&&p.y<by-h*.45&&e.k!=='o'&&e.k!=='F'){p.vy=key.j?-300:-220;p.air=0;p.y=by-h-1;dmg(e,2+U('skate')*.5);p.inv=max(p.inv,.25);FX.stomp()}
   else hurt(p,e.x)}}
-function wake(e,L,p){const a0=L.end-37*16;if(p.x>a0+70&&!p.dead){e.on=1;L.arena=[a0,L.end-16];e.t=1.4;const n=LV[L.i].bn;say(n+' ist wach!');shake=8;e.k==='d'?FX.screech():e.k==='M'?FX.laugh():FX.roar();$('boss').firstChild.textContent=n;$('boss').hidden=!!G.demo}}
+function wake(e,L,p){const a0=L.end-37*16;if(p.x>a0+70&&!p.dead){e.on=1;L.arena=[a0,L.end-16];e.t=1.4;const n=L.bn;say(n+' ist wach!');shake=8;e.k==='d'?FX.screech():e.k==='M'?FX.laugh():FX.roar();$('boss').firstChild.textContent=n;$('boss').hidden=!!G.demo}}
 // Ults der Bosse: laden sich mit der Zeit und durch Treffer auf. Nach der Ansage folgen drei Runden mit einer sicheren Luecke
 const BU={y:'Schneebeben',d:'Eiszapfen-Sturm',M:'Eispalast'};
 function bossUlt(e,L,p,dt){if(!e.on)return false;const a0=L.end-37*16,a1=L.end-16,g=gnd(L,(a0+a1)/2);
  if(!e.ua){e.um=min(100,(e.um||0)+dt*4.2);const idle=e.k==='y'?!e.vy&&e.y>=g:e.k==='d'?!(e.dv>0||e.br>0):!(e.tp>0||e.br>0);if(e.um<100||!idle||p.dead)return false;
-  e.ua=1;e.ut=0;e.ur=-1;e.um=0;L.shots=[];if(!G.demo)say(LV[L.i].bn.split(' ').at(-1)+': '+BU[e.k]+'!',1.8);FX.bult();shake=9}
+  e.ua=1;e.ut=0;e.ur=-1;e.um=0;L.shots=[];if(!G.demo)say(L.bn.split(' ').at(-1)+': '+BU[e.k]+'!',1.8);FX.bult();shake=9}
  const o=e.ut;e.ut+=dt;const W=1.3,T=e.k==='y'?1.35:1.75,q=e.ut-W,n=floor(q/T),u=q-n*T,neu=q>=0&&n!==e.ur;if(neu)e.ur=n;
  if(random()<.8){const a=random()*6.3,d=30+random()*24;L.parts.push({x:e.x+cos(a)*d,y:mid(e)+sin(a)*d,vx:-cos(a)*d*2.6,vy:-sin(a)*d*2.6,g:0,l:.36,c:random()<.5?'#ff6a4d':'#ffd45e',s:2})}
  if(n>=3){e.ua=0;e.mk=null;e.t=1.3;e.vy=0;if(e.k==='y')e.y=g;return true}
@@ -600,7 +617,10 @@ function stepFin(dt){const{L,p,fi}=G,{e,v,g,side}=fi,d=-side,t0=fi.t,slow=t0<.3?
  if(fi.star)fi.star=max(.001,fi.star-dt);
  for(const a of L.parts){a.l-=dt;a.vy+=a.g*dt;a.x+=a.vx*dt;a.y+=a.vy*dt}L.parts=L.parts.filter(a=>a.l>0).slice(-460);
  const k=min(1,dt*4),cx=v===1?e.x:(p.x+fi.ex)/2;cam.x+=(cx-cam.x)*k;cam.y+=(g-24-cam.y)*k;
- if(t>=3.75){const x=fi.ex;G.fi=null;document.body.classList.remove('film');e.x=x;e.y=g;e.hidden=1;p.at=0;p.spin=0;if(b){b.belly=0;b.tr=[]}kill(e);L.en=L.en.filter(o=>!o.dead)}}
+ if(t>=3.75){const x=fi.ex;G.fi=null;document.body.classList.remove('film');e.x=x;e.y=g;e.hidden=1;p.at=0;p.spin=0;if(b){b.belly=0;b.tr=[]}if(L.next.length)return nextBoss(e,x,g);kill(e);L.en=L.en.filter(o=>!o.dead)}}
+// Letztes Duell: statt Sieg kommt nach dem Finisher der naechste Boss, dazu gibt es zwei Herzen
+function nextBoss(old,x,g){const{L,p}=G,k=L.next.shift(),a1=L.end-16,a0=L.end-37*16,hp={d:120,M:150}[k]*gear()*.65,X0=p.x<(a0+a1)/2?a1-110:a0+110;old.dead=1;G.fin=null;L.bn={d:'Frostdrache Klirr',M:'König Frostbart'}[k];part(x,g-20,60,SN,200,260,.9);FX.boom();FX.win();
+ L.he.push({x:clamp(p.x+30,a0+20,a1-20),y:g-14},{x:clamp(p.x-30,a0+20,a1-20),y:g-14});p.inv=2.5;L.en=L.en.filter(o=>!o.dead);L.en.push({k,x:X0,y:g-(k==='d'?80:0),hx:X0,hy:g-46,hp,mhp:hp,d:-1,vx:0,vy:0,t:2,f:0,s:0,on:0});part(X0,g-30,40,['#fff','#ffd45e','#8f95d6'],140);hud()}
 const muz=(p,d)=>[p.x+d*(16+(G.fi?G.fi.orb*.7:0)),p.y-12+(G.fi?G.fi.orb*.25:0)];
 const snowball=(x,y,q)=>{for(let j=-q;j<q;j+=2){const w=Math.sqrt(q*q-j*j);R('#14264d',x-w-1,y+j,w*2+2,2)}for(let j=-q+2;j<q-2;j+=2){const w=Math.sqrt((q-2)**2-j*j);R(j>q*.4?'#bfe3f2':'#ffffff',x-w,y+j,w*2,2)}};
 // Boss im Finisher: gedreht, gestaucht oder im Eisblock; im Kampf Aura und Landeschatten der Ult
@@ -853,7 +873,7 @@ function draw(){
  for(const c of L.ck)if(vis(c)){X.globalAlpha=1;D(SPR.flag,c.x,c.y-24);if(!c.on)R('#a9c4d8',c.x+2-ox,c.y-23-oy,9,5)}
  for(const h of L.hz)if(vis(h)){if(h.k==='G'){const c=(G.time+h.ph)%3.2,x=h.x-ox,y=h.y-oy;R('#3d4a66',x-8,y-3,16,5);R('#98a3a6',x-8,y-3,16,1);R(c>1.6?'#ffd45e':'#a8332c',x-4,y-3,8,2);if(c>2.1){const H=min(1,(c-2.1)*6,(3.2-c)*6)*50;for(let j=0;j<H;j+=3){const w=7-j*.07+sin(time*30+j)*1.6;R('#e8574a',x-w,y-5-j,w*2,3);R('#f08a3c',x-w*.7,y-5-j,w*1.4,3);if(j<H*.6)R('#ffd45e',x-w*.35,y-5-j,w*.7,3)}}}
    else if(h.k==='P'){const x=h.x-ox,y=h.y-oy;if(h.t>0){if(h.t<.75&&floor(time*14)%2)R('#e8574a',x-9,y-1,18,3)}else{const H=40*min(1,-h.t*12,(.65+h.t)*8);for(const[a,w,q]of[[-9,6,.6],[3,6,.7],[-4,8,1]]){for(let j=0;j<H*q;j+=2){const u=max(1,w*(1-j/(40*q))+1);R('#7db9d9',x+a+(w-u)/2,y-j-2,u,2);R('#ffffff',x+a+(w-u)/2,y-j-2,max(1,u*.35),2)}}}}
-   else if(h.k==='z')D(SPR.spike,h.x-8,h.y-8);else{if(!h.once){R('#fff',h.x-12-ox,h.oy-8-oy,24,4);R(t.ice,h.x-12-ox,h.oy-4-oy,24,4)}if(h.once&&h.s===1){const g=gnd(L,h.x);if(g!=null)R('#e8574a',h.x-5-ox,g-2-oy,10,2)}if(h.s!==3)D(SPR.ici,h.x-4+(h.s===1?(floor(time*30)%2):0),h.y)}}
+   else if(h.k==='z')D(SPR.spike,h.x-8,h.y-8);else{if(!h.once){R('#fff',h.x-12-ox,h.oy-8-oy,24,4);R(t.ice,h.x-12-ox,h.oy-4-oy,24,4)}if(h.once&&h.s===1){const g=gnd(L,h.x);if(g!=null)R('#e8574a',h.x-5-ox,g-2-oy,10,2)}if(h.ko){const x=h.x-ox,y=h.y-oy;for(let i=5;i>0;i--){X.globalAlpha=.5-i*.08;R(i%2?'#8df0dc':'#ffffff',x-3+sin(time*30+i)*2,y-i*9,6,8)}X.globalAlpha=1;snowball(round(x),round(y+4),8);R('#8df0dc',x-3,y+1,3,2);R('#8df0dc',x+2,y+6,3,2)}else if(h.s!==3)D(SPR.ici,h.x-4+(h.s===1?(floor(time*30)%2):0),h.y)}}
  for(const q of L.sp)if(vis(q)){const h=q.t>.15?13:q.t>0?11:9;X.drawImage(SPR.feder,round(q.x-8-ox),round(q.y-h+1-oy),16,h)}
  for(const c of L.cr)if(vis(c))D(SPR.crate,c.x,c.y-16);
  for(const c of L.co)if(vis(c))D(FLK[floor(time*4+c.x*.05)%2],c.x-4,c.y-4+(c.free?0:sin(time*3+c.x*.1)*1.5));
@@ -877,6 +897,7 @@ function crosshair(){if(G.fi){const fi=G.fi;const h=round(min(1,fi.t*4,(3.75-fi.
 
 // Alles, was die Modi zusaetzlich brauchen: Uhr, Geist, Schluessel, Pinguin, Lawine
 function modes(p,L,dt){
+ if(L.th.comet&&!G.over&&!p.dead&&!L.arena&&!G.fi){G.ct=(G.ct??2.5)-dt;if(G.ct<0){G.ct=L.th.comet*(.8+random()*.5);const n=random()<.35?2:1;for(let i=0;i<n;i++){const x=p.x+p.vx*.75+(random()-.5)*50+i*46,g=gnd(L,x);if(g!=null&&x<L.goal-30)L.hz.push({k:'j',x,y:g-170,oy:g-170,s:1,t:.8+i*.2,vy:120,once:1,ko:1})}}}
  if(G.over&&G.fin==null)G.fin=G.time;
  if(G.race){const t=G.fin??G.time;if(G.fin==null&&G.rec.length<4000&&G.time*10>=G.rec.length/2)G.rec.push(round(p.x),round(p.y));const c=clock(t);if(G.clk!==c){G.clk=c;$('clk').textContent=c}}
  if(L.key&&!L.key.got&&hypot(p.x-L.key.x,p.y-12-L.key.y)<19&&!p.dead&&!G.demo){L.key.got=1;const k=SEC[L.i],neu=!S.sec[k];S.sec[k]=1;save();FX.secret();confetti(L.key.x,L.key.y,40);say(neu?'Goldener Schlüssel! Ein Geheimlevel ist offen.':'Den Schlüssel hast du schon.',3.5)}
@@ -956,8 +977,9 @@ const KEYI=art(IC.key);
 const PV=[['f9 c p.9 g3 a f12 c',62,0],['f8 c s.9 u2 f5 c r7,-2 c f6',70,0],['f8 j.45 q.9 g4 a f12 j.3 c',52,0],['f5 r6,3 c g5 a f12 c',150,12],['f8 s.85 c g4 a f12 x.35 c',62,0],['f7 c g8 t3,1,.5 f12 b.12 c',95,22],['f26 y.48',62,0],
  ['f8 e.75 c u3 f16 o.35 c',45,0],['f7 c i.25 g7 w3,0,.5 f12 i.16',88,16],['f8 c q.9 g4 a f14 j.25 o.5 c',55,0],['f5 c g11 t3,1,.3 w3,2,.76 f9 b.07',52,0],['f8 c s.85 u2 f16 z.2 o.42 c',60,0],['f26 d.52',62,0],
  ['f9 N.8 c g3 a f14 p.35 c',55,0],['f12 B60 N.85 c g4 a f10 B-50 c',60,0],['f10 c g4 a f12 K.35 c',55,0],['f8 c g5 F a f12 G.25 c',50,0],['f7 c g7 m3,1,.5 f12 K.2 N.35 c',50,0],['f26 M.52',62,0],
- ['f9 c p.9 g4 a f14 e.3 c',62,0],['f8 c x.8 g4 a f14 x.2 x.3 o.6 c',62,0],['f6 c g9 v3,1,.5 f14 c b.2',95,34]];
-const CH={0:'Kapitel 1: Zum Yeti-Gipfel',7:'Kapitel 2: Ins Drachenland',13:'Kapitel 3: Der Eiskönig',19:'Geheimlevel'};
+ ['f9 c p.9 g4 a f14 e.3 c',62,0],['f8 c x.8 g4 a f14 x.2 x.3 o.6 c',62,0],['f6 c g9 v3,1,.5 f14 c b.2',95,34],,
+ ['f9 N.85 c g3 a f14 i.3 c',55,0],['f8 c q.9 g4 a f12 o.4 c',60,0],['f12 G.9 c g4 a f12 K.4 c',60,0],['f7 c g8 w3,1,.5 f12 j.3 i.2 c',95,22],['f8 c g5 F a f12 G.3 N.6 c',50,0],['f26 M.6 y.38',50,0]];
+const CH={0:'Kapitel 1: Zum Yeti-Gipfel',7:'Kapitel 2: Ins Drachenland',13:'Kapitel 3: Der Eiskönig',23:'Kapitel 4: Albtraum-Winter (schwer!)',19:'Geheimlevel'};
 const THUMB=[],LOCK=['..nnnn..','.nMMMMn.','.nMnnMn.','.nMnnMn.','nnnnnnnn','nyyyyyyn','nyynnyyn','nyynnyyn','nyyyyyyn','nnnnnnnn'];
 function thumb(i){const old=[X,VW,VH,base,bg,flakes,TT,G,cam,shake,time,mode],c=document.createElement('canvas');c.width=VW=290;c.height=VH=150;
  try{X=c.getContext('2d');X.imageSmoothingEnabled=false;base=110;bgDown=24;const[d,x,h]=PV[i],L=build(i,d);L.goal=1e9;G={L,demo:1,time:1.2,over:0,wind:0};cam={x:143,y:0};shake=0;time=2.2;mode='map';themeFor(L.th);
@@ -965,15 +987,15 @@ function thumb(i){const old=[X,VW,VH,base,bg,flakes,TT,G,cam,shake,time,mode],c=
   for(const e of L.en){if(e.k==='d'){e.y=-34;e.t=1}if(e.k==='y'){e.on=1;e.t=1}if(e.k==='i')e.y-=6;if(e.k==='F'){e.y-=66;e.vy=1}if(e.k==='M')e.on=1}for(const h of L.hz)if(h.k==='G')h.ph=1.4;draw();THUMB[i]=c.toDataURL()}
  finally{bgDown=0;[X,VW,VH,base,bg,flakes,TT,G,cam,shake,time,mode]=old}
  const im=document.querySelector(`[data-lv="${i}"] img`);if(im)im.src=THUMB[i]}
-function thumbs(){const i=PV.findIndex((_,i)=>!THUMB[i]);if(i<0)return;if(mode!=='play')thumb(i);setTimeout(thumbs,mode==='play'?800:20)}
+function thumbs(){const i=PV.findIndex((v,i)=>v&&!THUMB[i]);if(i<0)return;if(mode!=='play')thumb(i);setTimeout(thumbs,mode==='play'?800:20)}
 function mapUi(){$('mh').textContent=race?'Zeitrennen':"Wohin geht's?";$('mi').hidden=!race;
- const card=(l,i)=>{const t=TH[l.t],st=S.done[i]||0,b=S.tm[i],o=l.sec?!!S.sec[i]&&(!race||st):race?st>0:i<S.open,next=o&&!st&&!race,name=l.sec&&!S.sec[i]?'???':l.n;
+ const card=(l,i)=>{const t=TH[l.t],st=S.done[i]||0,b=S.tm[i],o=l.sec?!!S.sec[i]&&(!race||st):race?st>0:POS(i)<S.open,next=o&&!st&&!race,name=l.sec&&!S.sec[i]?'???':l.n;
   return (CH[i]?`<h3>${CH[i]}</h3>`:'')+`<button class="lv" data-lv="${i}" ${o?'':'disabled'}><span class="pic" style="background:${t.sky[2]}"><img alt="" ${THUMB[i]?`src="${THUMB[i]}"`:''}>${l.boss?'<em>Boss</em>':''}${next?'<em class="new">Neu</em>':''}${o?'':`<i>${svg(l.sec&&!S.sec[i]?IC.key:LOCK,5)}</i>`}</span><span class="cap"><b>${name}</b>${!o?'':race?`<span class="st">${b?clock(b.t)+svg(MED(b.m),3):'offen'}</span>`:`<span class="st">${[0,1,2].map(k=>svg(STAR(st>>k&1),2)).join('')}</span>`}</span>${l.sec&&!S.sec[i]?`<small>${l.tip}</small>`:''}</button>`};
- $('lvs').innerHTML=LV.map((l,i)=>i<END?card(l,i):'').join('')}
+ $('lvs').innerHTML=[...ORDER,...SECL].map(i=>card(LV[i],i)).join('')}
 function shopUi(){$('ups').innerHTML=UP.map(u=>{const l=U(u.k),c=u.c[l];return `<div class="up"><div>${svg(IC[u.k],IC[u.k][0].length>11?4:5)}</div><div><b>${u.n}</b><p>${u.d}</p></div><div class="buy"><span class="pips" role="img" aria-label="Stufe ${l} von ${u.c.length}">${u.c.map((_,i)=>`<i class="${i<l?'y':''}"></i>`).join('')}</span><button class="big ${c&&S.fl>=c?'':'alt'}" id="buy-${u.k}" data-up="${u.k}" ${c&&S.fl>=c?'':'disabled'}>${c?svg(flakeA.map(r=>r.replace(/[iW]/g,'n')),2)+c:'Voll ausgebaut'}</button></div></div>`}).join('')}
 function dialog(m,h){show(m);$('box').innerHTML=h;const b=$('box').querySelector('button');b&&b.focus()}
 function pause(){if(mode==='play'){save();dialog('pause','<h2>Pause</h2><button class="big" data-go="resume">Weiter</button><button class="big alt" data-go="retry">Neu starten</button><button class="big alt" data-go="quit">'+(G.L.endless?'Zum Menü':'Zur Karte')+'</button><button class="big alt" data-go="quiet">'+(S.quiet?'Musik ist aus':'Musik ist an')+'</button>'+'<div class="kb"'+(useTouch?' hidden':'')+'>'+KB()+'</div>')}}
-function finish(){if(G.race)return endRace();const{L,p}=G,i=L.i,last=i+1>=NL,all=p.got>=L.total*.8,nk=p.ko===0,st=1|(all?2:0)|(nk?4:0);S.done[i]=(S.done[i]||0)|st;if(!last)S.open=max(S.open,i+2);save();
+function finish(){if(G.race)return endRace();const{L,p}=G,i=L.i,pos=POS(i),last=pos<0||pos>=ORDER.length-1,all=p.got>=L.total*.8,nk=p.ko===0,st=1|(all?2:0)|(nk?4:0);S.done[i]=(S.done[i]||0)|st;if(!last)S.open=max(S.open,pos+2);save();
  const li=(o,t)=>`<li>${svg(STAR(o),3)}<span>${t}</span></li>`,b=LV[i].boss;
  dialog('end',`<h2>${b?LV[i].won:'Geschafft!'}</h2><p>${b?LV[i].txt:LV[i].n}</p><ul>${li(1,'Ziel erreicht')}${li(all,`${p.got} von ${L.total} Flocken (${ceil(L.total*.8)} für den Stern)`)}${li(nk,nk?'Kein einziges K.o.':'Ohne K.o. gäbe es noch einen Stern')}</ul><button class="big" data-go="${last?'quit':'next'}">${last?'Zur Karte':'Nächstes Level'}</button><button class="big alt" data-go="shopq">In die Werkstatt</button>`)}
 const home=()=>{start(0,1)};
@@ -982,7 +1004,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.lv){start(+d.lv);show('play');b.blur()}
  else if(d.up){const u=UP.find(u=>u.k===d.up),c=u.c[U(u.k)];if(c&&S.fl>=c){S.fl-=c;S.up[u.k]=U(u.k)+1;save();FX.buy();show('shop');const n=$('buy-'+u.k);n&&!n.disabled&&n.focus()}}
  else if(d.go==='quiet'){S.quiet=!S.quiet;save();audio();b.textContent=S.quiet?'Musik ist aus':'Musik ist an'}
- else if(d.go==='resume'){show('play')}else if(d.go==='retry'){start(G.L.i);show('play')}else if(d.go==='next'){start(G.L.i+1);show('play')}
+ else if(d.go==='resume'){show('play')}else if(d.go==='retry'){start(G.L.i);show('play')}else if(d.go==='next'){start(ORDER[POS(G.L.i)+1]);show('play')}
  else if(d.go==='quit'){const e=G.L.endless;home();show(e?'title':'map')}else if(d.go==='shopq'){home();show('shop')}else if(d.go)show(d.go)});
 document.addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&e.pointerType==='mouse'&&!b.contains(e.relatedTarget)&&!b.disabled)FX.tick()});
 // Browser erlauben Ton erst nach dem ersten Tippen: dann begruesst das Titelbild mit einem Klang
