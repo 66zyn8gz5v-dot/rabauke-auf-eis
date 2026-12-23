@@ -1,6 +1,6 @@
 # Rabauke auf Eis
 
-Ein Pixel-Jump'n'Run auf Schlittschuhen mit 25 Leveln in vier Kapiteln, acht Superbossen, drei Bossen und drei Geheimleveln. Dazu gibt es ein Zeitrennen mit Geist und Medaillen, einen Endlos-Modus mit Lawine, einen Pinguin-Begleiter und eine Garderobe. Spielen: https://66zyn8gz5v-dot.github.io/rabauke-auf-eis/ (oder `index.html` im Browser öffnen, kein Build nötig).
+Ein Pixel-Jump'n'Run auf Schlittschuhen mit 25 Leveln in vier Kapiteln, neun Superbossen, drei Bossen und drei Geheimleveln. Dazu gibt es ein Zeitrennen mit Geist und Medaillen, einen Endlos-Modus mit Lawine, einen Pinguin-Begleiter und eine Garderobe. Spielen: https://66zyn8gz5v-dot.github.io/rabauke-auf-eis/ (oder `index.html` im Browser öffnen, kein Build nötig).
 
 - Laufen: A/D oder Pfeiltasten, Springen: W oder Leertaste, Schießen: J, X oder Mausklick (gezielt wird mit der Maus)
 - Schneesturm: R oder Klick aufs Mausrad, sobald der Blitz oben voll ist (mit Pico auf Stufe 3 kommt seine Lawine dazu)
