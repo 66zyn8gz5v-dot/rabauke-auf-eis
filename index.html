@@ -1644,7 +1644,7 @@ function boss(e,L,p,dt,dx){
 /* ---------- Spielschritt ---------- */
 function step(dt){vol=G.demo?(mode==='title'?.5:0):1;try{tick(dt)}finally{vol=1}}
 function tick(dt){
- const{L,p}=G;if(G.fi)return stepFin(dt);if(G.cs)return stepScene(dt);G.time+=dt;time+=dt;shake=max(0,shake-dt*24);
+ const{L,p}=G;if(L.bo){for(const b of L.bo)b.t+=dt;L.bo=L.bo.filter(b=>b.t<.5)}if(G.fi){if(!G.fi.t){L.shots=[];L.balls=[];L.big=[];L.hail=[]}return stepFin(dt)}if(G.cs)return stepScene(dt);G.time+=dt;time+=dt;shake=max(0,shake-dt*24);
  for(const q of L.sp)q.t=max(0,q.t-dt);
  for(const q of L.pl)if(q.thin){if(q.gone>0){q.gone-=dt;if(q.gone<=0)q.ct=0}else if(q.ct>0){q.ct-=dt;if(q.ct<=0){q.gone=2.2;part(q.x+q.w/2,q.y+6,26,SN,110,320,.8);FX.crack()}}}else if(q.hm){const x=q.bx+sin(G.time*1.3+q.bx)*24;q.dx=x-q.x;q.x=x}else if(q.v){const y=q.by+sin(G.time*1.5+q.x)*18;q.dy=y-q.y;q.y=y}
  stepHero(p,L,dt);for(const e of L.en)stepEnemy(e,L,p,dt);L.en=L.en.filter(e=>!e.dead);
@@ -1659,7 +1659,7 @@ function tick(dt){
   for(const c of L.cr)if(abs(c.x+8-b.x)<22&&abs(c.y-b.y)<24&&c.hp>0){c.hp=0;part(c.x+8,c.y-8,16,SN,100,300,.7);FX.crack();for(let i=0;i<3;i++)L.co.push({x:c.x+8,y:c.y-10,vx:(random()-.5)*120,vy:-150,free:1})}
   for(const s of L.shots)if(!s.wave&&hypot(s.x-b.x,s.y-b.y+15)<19){s.l=0;part(s.x,s.y,5,SN,60)}
   if(b.l<=0){part(b.x,b.y-14,40,SN,150,260,.9);FX.pop();shake=max(shake,4)}}
- L.big=L.big.filter(b=>b.l>0);if(L.bo){for(const b of L.bo)b.t+=dt;L.bo=L.bo.filter(b=>b.t<.5)}stepHail(L,dt);
+ L.big=L.big.filter(b=>b.l>0);stepHail(L,dt);
  {const u=p.ul>0?floor(p.ul/ULT*100):floor(p.um);if(!G.demo&&G.um!==u){G.um=u;for(const i of['um','bu']){$(i).style.setProperty('--u',u+'%');$(i).classList.toggle('voll',p.um>=100)}}}
  {const on=!G.demo&&U('giant'),rd=p.gc<=0;if(on&&G.rd!==rd){G.rd=rd;$('gi').classList.toggle('off',!rd);$('bg').classList.toggle('off',!rd)}}
  L.balls=L.balls.filter(b=>b.l>0);L.cr=L.cr.filter(c=>c.hp>0);
